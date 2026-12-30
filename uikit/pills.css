@@ -1,0 +1,61 @@
+@import url("./tokens.css");
+
+.ui-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ui-pill-xs {
+  height: 1.25rem;
+  font-size: 0.625rem;
+  padding: 0 0.5rem;
+}
+
+.ui-pill-sm {
+  height: 1.5rem;
+  font-size: 0.6875rem;
+  padding: 0 0.625rem;
+}
+
+.ui-pill-md {
+  height: 1.75rem;
+  font-size: var(--font-size-100);
+  padding: 0 0.75rem;
+}
+
+.ui-pill-lg {
+  height: 2rem;
+  font-size: var(--font-size-100);
+  padding: 0 0.875rem;
+}
+
+.ui-pill-xl {
+  height: 2.25rem;
+  font-size: var(--font-size-200);
+  padding: 0 1rem;
+}
+
+.ui-pill-2xl {
+  height: 2.5rem;
+  padding: 0 1.25rem;
+}
+
+.ui-pill-outline {
+  background: transparent;
+  color: var(--color-ink-800);
+  border-color: currentColor;
+}
+
+.ui-pill-neutral {
+  background: var(--color-ink-50);
+  color: var(--color-ink);
+  border: 0;
+}

@@ -1,0 +1,58 @@
+.text-reveal-line {
+  transform-origin: left center;
+}
+
+.word-flip {
+  display: inline-grid;
+  position: relative;
+  overflow: hidden;
+  vertical-align: baseline;
+}
+
+.word-flip-original,
+.word-flip-duplicate {
+  display: block;
+}
+
+.word-flip-duplicate {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+/* SplitText supplies the overflow-clipped wrapper for each responsive line. */
+
+.word-italic {
+  display: inline-grid;
+  vertical-align: baseline;
+}
+
+.word-italic > span {
+  grid-area: 1 / 1;
+  transition: opacity 180ms ease-in-out;
+}
+
+.word-italic-styled {
+  font-family: "Lora", Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  opacity: 0;
+}
+
+.word-italic.is-italic .word-italic-regular {
+  opacity: 0;
+}
+
+.word-italic.is-italic .word-italic-styled {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-fade-reveal]:not([data-fade-reveal-ready]) > * {
+    opacity: 0;
+  }
+  [data-text-reveal]:not([data-text-reveal="off"]):not([data-text-reveal-ready]) {
+    visibility: hidden;
+  }
+}

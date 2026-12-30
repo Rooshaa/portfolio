@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UIKit Foundation · Tailwind</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: "var(--color-brand)",
+              ink: "var(--color-ink)"
+            },
+            fontFamily: {
+              sans: ["Rules", "Helvetica Neue", "Arial", "sans-serif"]
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="stylesheet" href="./typography.css" />
+    <link rel="stylesheet" href="./buttons.css" />
+    <link rel="stylesheet" href="./pills.css" />
+    <link rel="stylesheet" href="./text-reveal.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+    <script src="./text-reveal.js" defer></script>
+    <link rel="stylesheet" href="./links.css" />
+    <script src="./links.js" defer></script>
+    <link rel="stylesheet" href="./tabs.css" />
+    <script src="./tabs.js" defer></script>
+    <link rel="stylesheet" href="./dropdown.css" />
+    <script src="./dropdown.js" defer></script>
+    <link rel="stylesheet" href="./choices.css" />
+    <script src="./colors.js" defer></script>
+  </head>
+  <body class="bg-gradient-to-b from-zinc-50 to-slate-100 text-ink antialiased">
+    <main class="mx-auto w-full max-w-3xl px-5 py-12">
+      <h1 class="type-display-lg">UIKit Foundations</h1>
+      <p class="type-body-sm mt-2 text-slate-500">Clean, minimal and beautiful foundation styles.</p>
+
+      <section class="mt-8 grid grid-cols-1 gap-5">
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold">Core Colors</h2>
+          <p class="mt-1 mb-4 text-xs text-slate-500">Foundation palette for brand identity and readable ink tones.</p>
+
+          <div class="flex flex-wrap gap-6">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-xl border border-slate-200" style="background-color: var(--color-brand-2)"></div>
+              <div class="flex flex-col">
+                <span class="text-sm font-semibold">Brand 2</span>
+                <span class="text-xs text-slate-500" data-core-color="brand-2"></span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-xl border border-slate-200 bg-brand"></div>
+              <div class="flex flex-col">
+                <span class="text-sm font-semibold">Brand 1</span>
+                <span class="text-xs text-slate-500" data-core-color="brand"></span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-xl border border-slate-200 bg-ink"></div>
+              <div class="flex flex-col">
+                <span class="text-sm font-semibold">Ink</span>
+                <span class="text-xs text-slate-500" data-core-color="ink"></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold">Brand Gradient</h2>
+          <p class="mt-1 mb-4 text-xs text-slate-500">Brand 1 to Brand 2 · Left to right</p>
+          <div class="h-24 rounded-xl" style="background: var(--gradient-brand)"></div>
+          <p class="mt-3 text-xs text-slate-500"><code>--gradient-brand</code> · #D500FF → #FF4D00</p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold">Color Ramps</h2>
+          <p class="mt-1 mb-4 text-xs text-slate-500">11-step ramps derived from core colors: light Ink shades have a subtle cool tint, Brand 900 is the core brand, and Brand 950 mixes in a little ink.</p>
+
+          <div class="mb-4">
+            <p class="mb-2 text-xs font-semibold text-slate-600">Brand 1 ramp — <span data-core-color="brand"></span></p>
+            <div class="grid grid-cols-11 gap-1.5">
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-50)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-100)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-200)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-300)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-400)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-500)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-600)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-700)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-800)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-900)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-950)"></div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <p class="mb-2 text-xs font-semibold text-slate-600">Brand 2 ramp — <span data-core-color="brand-2"></span></p>
+            <div class="grid grid-cols-11 gap-1.5">
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-2-50)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-2-100)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-2-200)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-2-300)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-2-400)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-2-500)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-2-600)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-2-700)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-2-800)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-2-900)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-brand-2-950)"></div>
+            </div>
+          </div>
+
+          <div>
+            <p class="mb-2 text-xs font-semibold text-slate-600">Ink ramp — <span data-core-color="ink"></span></p>
+            <div class="grid grid-cols-11 gap-1.5">
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-ink-50)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-ink-100)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-ink-200)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-ink-300)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-ink-400)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-ink-500)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-ink-600)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-ink-700)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-ink-800)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-ink-900)"></div>
+              <div class="h-7 rounded-md border border-slate-200" style="background-color: var(--color-ink-950)"></div>
+            </div>
+          </div>
+
+          <div class="mt-2 grid grid-cols-11 gap-1.5 text-center text-[10px] text-slate-400">
+            <span>50</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>950</span>
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold">Typography Size Ramp</h2>
+          <p class="mt-1 mb-4 text-xs text-slate-500">Type scale from compact labels to display-level headings.</p>
+          <div class="space-y-3">
+            <div class="grid grid-cols-[90px_1fr] items-baseline gap-3"><span class="text-xs text-slate-500">100 / 12</span><span class="text-xs font-medium">The quick brown fox jumps</span></div>
+            <div class="grid grid-cols-[90px_1fr] items-baseline gap-3"><span class="text-xs text-slate-500">200 / 14</span><span class="text-sm font-medium">The quick brown fox jumps</span></div>
+            <div class="grid grid-cols-[90px_1fr] items-baseline gap-3"><span class="text-xs text-slate-500">300 / 16</span><span class="text-base font-medium">The quick brown fox jumps</span></div>
+            <div class="grid grid-cols-[90px_1fr] items-baseline gap-3"><span class="text-xs text-slate-500">400 / 18</span><span class="text-lg font-medium">The quick brown fox jumps</span></div>
+            <div class="grid grid-cols-[90px_1fr] items-baseline gap-3"><span class="text-xs text-slate-500">500 / 20</span><span class="text-xl font-medium">The quick brown fox jumps</span></div>
+            <div class="grid grid-cols-[90px_1fr] items-baseline gap-3"><span class="text-xs text-slate-500">600 / 24</span><span class="text-2xl font-medium">The quick brown fox jumps</span></div>
+            <div class="grid grid-cols-[90px_1fr] items-baseline gap-3"><span class="text-xs text-slate-500">700 / 30</span><span class="text-3xl font-medium">The quick brown fox jumps</span></div>
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold">Typography Use Cases</h2>
+          <p class="type-caption-sm mt-1 mb-4 text-slate-500">Use semantic classes to apply size, weight, line height, and letter spacing together.</p>
+          <div class="space-y-4">
+            <div><p class="type-caption-sm mb-1 text-slate-500">Display L · Hero and page titles · 30px</p><p class="type-display-lg">Make room for ideas</p></div>
+            <div><p class="type-caption-sm mb-1 text-slate-500">Display M · Section headings · 24px</p><p class="type-display-md">Your next chapter</p></div>
+            <div><p class="type-caption-sm mb-1 text-slate-500">Display S · Card headings · 20px</p><p class="type-display-sm">Everything in one place</p></div>
+            <div><p class="type-caption-sm mb-1 text-slate-500">Body L · Introductory text · 18px</p><p class="type-body-lg">A little space to focus on what matters most.</p></div>
+            <div><p class="type-caption-sm mb-1 text-slate-500">Body M · Paragraphs · 16px</p><p class="type-body-md">Organize your day with a clear, comfortable reading experience.</p></div>
+            <div><p class="type-caption-sm mb-1 text-slate-500">Body S · Supporting text · 14px</p><p class="type-body-sm">Keep helpful details close to the action.</p></div>
+            <div><p class="type-caption-sm mb-1 text-slate-500">Caption M · Metadata · 14px</p><p class="type-caption-md">Updated just now</p></div>
+            <div><p class="type-caption-sm mb-1 text-slate-500">Caption S · Fine print · 12px</p><p class="type-caption-sm">Changes are saved automatically.</p></div>
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold">Typography Weight Ramp</h2>
+          <p class="mt-1 mb-4 text-xs text-slate-500">Weight progression for hierarchy, emphasis, and scanning clarity.</p>
+          <div class="space-y-2">
+            <p class="text-base font-normal">Regular 400 — Clean interface typography</p>
+            <p class="text-base font-medium">Medium 500 — Clean interface typography</p>
+            <p class="text-base font-semibold">Semibold 600 — Clean interface typography</p>
+            <p class="text-base font-bold">Bold 700 — Clean interface typography</p>
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold">Buttons</h2>
+          <p class="mt-1 mb-4 text-xs text-slate-500">Primary, secondary, and tertiary actions in small, medium, and large sizes.</p>
+          <ul class="mb-4 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-500">
+            <li>Heights: 28px (S), 36px (M), 44px (L).</li>
+            <li>Primary is for key actions; secondary supports nearby alternatives.</li>
+            <li>Tertiary is low-emphasis for optional actions and utility controls.</li>
+          </ul>
+
+          <div class="flex flex-wrap gap-3">
+            <button class="h-7 rounded-full bg-ink px-2.5 text-xs font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)]">Primary S</button>
+            <button class="h-9 rounded-full bg-ink px-3.5 text-sm font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)]">Primary M</button>
+            <button class="h-11 rounded-full bg-ink px-[18px] text-[15px] font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)]">Primary L</button>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-3">
+            <button class="h-7 rounded-full bg-[var(--color-brand-950)] px-2.5 text-xs font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)]">Secondary S</button>
+            <button class="h-9 rounded-full bg-[var(--color-brand-950)] px-3.5 text-sm font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)]">Secondary M</button>
+            <button class="h-11 rounded-full bg-[var(--color-brand-950)] px-[18px] text-[15px] font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)]">Secondary L</button>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-3">
+            <button class="h-7 rounded-full border border-ink bg-transparent px-2.5 text-xs font-semibold text-ink transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:border-[var(--color-brand-950)] hover:text-[var(--color-brand-950)] hover:bg-transparent">Tertiary S</button>
+            <button class="h-9 rounded-full border border-ink bg-transparent px-3.5 text-sm font-semibold text-ink transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:border-[var(--color-brand-950)] hover:text-[var(--color-brand-950)] hover:bg-transparent">Tertiary M</button>
+            <button class="h-11 rounded-full border border-ink bg-transparent px-[18px] text-[15px] font-semibold text-ink transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:border-[var(--color-brand-950)] hover:text-[var(--color-brand-950)] hover:bg-transparent">Tertiary L</button>
+          </div>
+          <h3 class="mt-6 text-xs font-medium text-slate-500">With right icon</h3>
+          <div class="mt-3 flex flex-wrap items-center gap-3">
+            <button type="button" class="h-7 rounded-full bg-ink px-2.5 text-xs font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)] ui-btn-with-icon ui-btn-icon-sm"><span>Primary S</span><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+            <button type="button" class="h-9 rounded-full bg-ink px-3.5 text-sm font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)] ui-btn-with-icon ui-btn-icon-md"><span>Primary M</span><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+            <button type="button" class="h-11 rounded-full bg-ink px-[18px] text-[15px] font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)] ui-btn-with-icon ui-btn-icon-lg"><span>Primary L</span><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-3">
+            <button type="button" class="h-7 rounded-full bg-[var(--color-brand-950)] px-2.5 text-xs font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)] ui-btn-with-icon ui-btn-icon-sm"><span>Secondary S</span><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+            <button type="button" class="h-9 rounded-full bg-[var(--color-brand-950)] px-3.5 text-sm font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)] ui-btn-with-icon ui-btn-icon-md"><span>Secondary M</span><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+            <button type="button" class="h-11 rounded-full bg-[var(--color-brand-950)] px-[18px] text-[15px] font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)] ui-btn-with-icon ui-btn-icon-lg"><span>Secondary L</span><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-3">
+            <button type="button" class="h-7 rounded-full border border-ink bg-transparent px-2.5 text-xs font-semibold text-ink transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:border-[var(--color-brand-950)] hover:text-[var(--color-brand-950)] hover:bg-transparent ui-btn-with-icon ui-btn-icon-sm"><span>Tertiary S</span><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+            <button type="button" class="h-9 rounded-full border border-ink bg-transparent px-3.5 text-sm font-semibold text-ink transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:border-[var(--color-brand-950)] hover:text-[var(--color-brand-950)] hover:bg-transparent ui-btn-with-icon ui-btn-icon-md"><span>Tertiary M</span><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+            <button type="button" class="h-11 rounded-full border border-ink bg-transparent px-[18px] text-[15px] font-semibold text-ink transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:border-[var(--color-brand-950)] hover:text-[var(--color-brand-950)] hover:bg-transparent ui-btn-with-icon ui-btn-icon-lg"><span>Tertiary L</span><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+          </div>
+
+          <h3 class="mt-6 text-xs font-medium text-slate-500">Icon only</h3>
+          <div class="mt-3 flex flex-wrap items-center gap-3">
+            <button type="button" class="h-7 rounded-full bg-ink text-xs font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)] ui-btn-icon-only ui-btn-icon-sm" aria-label="Add item (Primary S)" title="Add item (Primary S)"><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+            <button type="button" class="h-9 rounded-full bg-ink text-sm font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)] ui-btn-icon-only ui-btn-icon-md" aria-label="Add item (Primary M)" title="Add item (Primary M)"><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+            <button type="button" class="h-11 rounded-full bg-ink text-[15px] font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)] ui-btn-icon-only ui-btn-icon-lg" aria-label="Add item (Primary L)" title="Add item (Primary L)"><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-3">
+            <button type="button" class="h-7 rounded-full bg-[var(--color-brand-950)] text-xs font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)] ui-btn-icon-only ui-btn-icon-sm" aria-label="Add item (Secondary S)" title="Add item (Secondary S)"><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+            <button type="button" class="h-9 rounded-full bg-[var(--color-brand-950)] text-sm font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)] ui-btn-icon-only ui-btn-icon-md" aria-label="Add item (Secondary M)" title="Add item (Secondary M)"><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+            <button type="button" class="h-11 rounded-full bg-[var(--color-brand-950)] text-[15px] font-semibold text-white transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:bg-[var(--color-brand-950)] ui-btn-icon-only ui-btn-icon-lg" aria-label="Add item (Secondary L)" title="Add item (Secondary L)"><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-3">
+            <button type="button" class="h-7 rounded-full border border-ink bg-transparent text-xs font-semibold text-ink transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:border-[var(--color-brand-950)] hover:text-[var(--color-brand-950)] hover:bg-transparent ui-btn-icon-only ui-btn-icon-sm" aria-label="Add item (Tertiary S)" title="Add item (Tertiary S)"><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+            <button type="button" class="h-9 rounded-full border border-ink bg-transparent text-sm font-semibold text-ink transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:border-[var(--color-brand-950)] hover:text-[var(--color-brand-950)] hover:bg-transparent ui-btn-icon-only ui-btn-icon-md" aria-label="Add item (Tertiary M)" title="Add item (Tertiary M)"><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+            <button type="button" class="h-11 rounded-full border border-ink bg-transparent text-[15px] font-semibold text-ink transition-colors duration-200 ease-in-out motion-reduce:transition-none hover:border-[var(--color-brand-950)] hover:text-[var(--color-brand-950)] hover:bg-transparent ui-btn-icon-only ui-btn-icon-lg" aria-label="Add item (Tertiary L)" title="Add item (Tertiary L)"><svg class="ui-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg></button>
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold">Pills</h2>
+          <p class="mt-1 mb-4 text-xs text-slate-500">Compact status labels with outline and neutral variants.</p>
+          <ul class="mb-4 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-500">
+            <li>Rounded full shape (`999px`) for soft, minimal visual hierarchy.</li>
+            <li>Outline pills have transparent backgrounds with Ink 800 borders and text; neutral pills use a muted gray treatment.</li>
+            <li>Heights: 20px (XS), 24px (S), 28px (M), 32px (L), 36px (XL). Font sizes: 10px (XS), 11px (S), 12px (M, L), 14px (XL). Labels are centered.</li>
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="ui-pill ui-pill-xs ui-pill-outline">Outline XS</span>
+            <span class="ui-pill ui-pill-sm ui-pill-outline">Outline S</span>
+            <span class="ui-pill ui-pill-md ui-pill-outline">Outline M</span>
+            <span class="ui-pill ui-pill-lg ui-pill-outline">Outline L</span>
+            <span class="ui-pill ui-pill-xl ui-pill-outline">Outline XL</span>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-2.5">
+            <span class="ui-pill ui-pill-xs ui-pill-neutral">Neutral XS</span>
+            <span class="ui-pill ui-pill-sm ui-pill-neutral">Neutral S</span>
+            <span class="ui-pill ui-pill-md ui-pill-neutral">Neutral M</span>
+            <span class="ui-pill ui-pill-lg ui-pill-neutral">Neutral L</span>
+            <span class="ui-pill ui-pill-xl ui-pill-neutral">Neutral XL</span>
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold">Links & Tabs</h2>
+          <p class="mt-1 mb-4 text-xs text-slate-500">Subtle navigation patterns for inline actions and segmented content.</p>
+          <ul class="mb-4 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-500">
+            <li>Links have no default underline and briefly scramble their letters once on hover.</li>
+            <li>Tabs are pill-shaped, borderless, and pure white with an Elevation 2 shadow.</li>
+            <li>Keep tab labels short and action-oriented for quick scanning.</li>
+          </ul>
+
+          <p class="mb-4">
+            <a href="#" class="ui-link">Minimal Link</a>
+          </p>
+
+          <div class="tabs" data-tabs role="group" aria-label="View selection">
+            <button type="button" class="tab is-active" aria-pressed="true">Overview</button>
+            <button type="button" class="tab" aria-pressed="false">Details</button>
+            <button type="button" class="tab" aria-pressed="false">Settings</button>
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold">Inputs & Dropdown</h2>
+          <p class="mt-1 mb-4 text-xs text-slate-500">Minimal form fields optimized for clarity and focus visibility.</p>
+          <div class="space-y-4">
+            <div>
+              <label for="name" class="mb-2 block text-xs font-medium text-slate-600">Input</label>
+              <input id="name" class="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-ink outline-none transition-[border-color] duration-[240ms] ease-in-out motion-reduce:transition-none hover:border-[var(--color-ink-400)] focus:border-brand" placeholder="Type here..." />
+            </div>
+            <div>
+              <label id="dropdown-label" for="select" class="mb-2 block text-xs font-medium text-slate-600">Dropdown</label>
+              <div class="dropdown" data-dropdown>
+                <input type="hidden" name="selection" value="" />
+                <button id="select" type="button" class="dropdown-trigger" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="dropdown-options" aria-labelledby="dropdown-label dropdown-value">
+                  <span id="dropdown-value" data-dropdown-label>Select item</span>
+                  <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <ul id="dropdown-options" class="dropdown-menu" role="listbox" aria-labelledby="dropdown-label" hidden>
+                  <li id="dropdown-option-placeholder" class="dropdown-option" role="option" aria-selected="true" data-value="">Select item</li>
+                  <li id="dropdown-option-one" class="dropdown-option" role="option" aria-selected="false" data-value="one">Option One</li>
+                  <li id="dropdown-option-two" class="dropdown-option" role="option" aria-selected="false" data-value="two">Option Two</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold">Radio & Checkmark</h2>
+          <p class="mt-1 mb-4 text-xs text-slate-500">Selection controls with clean visuals and accessible focus states.</p>
+          <ul class="mb-4 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-500">
+            <li>Radio supports single-select groups; checkmark supports multi-select.</li>
+            <li>Ink borders transition to ink fill with a white dot or animated checkmark.</li>
+            <li>Subtle press feedback and clear keyboard focus keep selection responsive.</li>
+          </ul>
+
+          <div class="space-y-3">
+            <div class="flex flex-wrap gap-5 text-sm">
+              <label class="choice">
+                <span class="choice-control">
+                  <input type="radio" name="plan" value="starter" checked class="choice-input" />
+                  <span class="choice-indicator" aria-hidden="true"></span>
+                </span>
+                <span>Starter</span>
+              </label>
+              <label class="choice">
+                <span class="choice-control">
+                  <input type="radio" name="plan" value="pro" class="choice-input" />
+                  <span class="choice-indicator" aria-hidden="true"></span>
+                </span>
+                <span>Pro</span>
+              </label>
+            </div>
+            <div class="flex flex-wrap gap-5 text-sm">
+              <label class="choice">
+                <span class="choice-control">
+                  <input type="checkbox" name="email-updates" checked class="choice-input" />
+                  <span class="choice-indicator" aria-hidden="true">
+                    <svg class="choice-mark" viewBox="0 0 16 16"><path d="m3 8 3.25 3.25L13 4.5" pathLength="1" /></svg>
+                  </span>
+                </span>
+                <span>Email updates</span>
+              </label>
+              <label class="choice">
+                <span class="choice-control">
+                  <input type="checkbox" name="security-alerts" class="choice-input" />
+                  <span class="choice-indicator" aria-hidden="true">
+                    <svg class="choice-mark" viewBox="0 0 16 16"><path d="m3 8 3.25 3.25L13 4.5" pathLength="1" /></svg>
+                  </span>
+                </span>
+                <span>Security alerts</span>
+              </label>
+            </div>
+          </div>
+        </article>
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold">Long Text Reveal</h2>
+          <p class="mt-1 mb-4 text-xs text-slate-500">Long passages smoothly rise into view line by line as you scroll.</p>
+          <div class="space-y-5">
+            <p class="type-body-lg text-ink" data-text-reveal>Good design gives every idea a little room to breathe. Clear typography, thoughtful spacing, and quiet motion work together to make an interface feel natural, helping you find what matters without getting in the way.</p>
+            <p class="type-body-sm text-[var(--color-ink-800)]" data-text-reveal>Small details make the whole experience feel connected. From a button's soft transition to the way a paragraph appears, every interaction shares the same balance of clarity, restraint, and care.</p>
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-semibold">Elevation & Shadows</h2>
+          <p class="mt-1 mb-4 text-xs text-slate-500">Five ink-based shadow levels create a gradual progression from subtle surfaces to floating overlays.</p>
+          <div class="grid grid-cols-1 gap-5 rounded-xl p-5 sm:grid-cols-2">
+            <div class="flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl bg-white p-4 text-center" style="box-shadow: var(--elevation-1)">
+              <p class="type-caption-sm text-ink">Elevation 1 · Subtle</p>
+              <p class="type-caption-sm text-[var(--color-ink-800)]">Cards and panels</p>
+            </div>
+            <div class="flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl bg-white p-4 text-center" style="box-shadow: var(--elevation-2)">
+              <p class="type-caption-sm text-ink">Elevation 2 · Raised</p>
+              <p class="type-caption-sm text-[var(--color-ink-800)]">Dropdowns and menus</p>
+            </div>
+            <div class="flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl bg-white p-4 text-center" style="box-shadow: var(--elevation-3)">
+              <p class="type-caption-sm text-ink">Elevation 3 · Floating</p>
+              <p class="type-caption-sm text-[var(--color-ink-800)]">Popovers</p>
+            </div>
+            <div class="flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl bg-white p-4 text-center" style="box-shadow: var(--elevation-4)">
+              <p class="type-caption-sm text-ink">Elevation 4 · Elevated</p>
+              <p class="type-caption-sm text-[var(--color-ink-800)]">Floating panels</p>
+            </div>
+            <div class="flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl bg-white p-4 text-center" style="box-shadow: var(--elevation-5)">
+              <p class="type-caption-sm text-ink">Elevation 5 · Overlay</p>
+              <p class="type-caption-sm text-[var(--color-ink-800)]">Dialogs and modals</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+.ui-btn-with-icon,
+.ui-btn-icon-only {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ui-btn-icon-sm {
+  --button-icon-size: 14px;
+  --button-control-size: 28px;
+  gap: 6px;
+}
+
+.ui-btn-icon-md {
+  --button-icon-size: 16px;
+  --button-control-size: 36px;
+  gap: 8px;
+}
+
+.ui-btn-icon-lg {
+  --button-icon-size: 18px;
+  --button-control-size: 44px;
+  gap: 8px;
+}
+
+.ui-btn-icon-only {
+  width: var(--button-control-size, 36px);
+  height: var(--button-control-size, 36px);
+  padding: 0;
+}
+
+.ui-btn-icon {
+  width: var(--button-icon-size, 16px);
+  height: var(--button-icon-size, 16px);
+  flex-shrink: 0;
+}
+
+.ui-btn-with-icon:focus-visible,
+.ui-btn-icon-only:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
